@@ -93,7 +93,7 @@ impl Discord {
     /// Sets up HTTPS, loads Discord's web page for its cookies and current
     /// build number, and returns a client acting as `token` (or anonymous).
     pub async fn connect(token: Option<String>) -> Result<Arc<Self>> {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let http = Client::builder()
             .user_agent(fingerprint::user_agent())
             .cookie_store(true)
